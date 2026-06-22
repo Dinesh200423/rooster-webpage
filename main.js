@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const float2 = document.querySelector('.float-2');
 
     // =========================================
+<<<<<<< HEAD
     // INTRO & MOMENTUM UI LOGIC
     // =========================================
     const introLoader = document.getElementById('intro-loader');
@@ -51,6 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
+=======
+>>>>>>> 20234f785d859b41e24ef564f95a8c3447cce636
     // NAVIGATION LOGIC
     // =========================================
     const navbar = document.getElementById('navbar');
@@ -95,6 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+<<<<<<< HEAD
     let isMomentumComplete = false;
     
     // Smooth 3D tilt effect on the cinematic composition
@@ -115,6 +119,50 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+=======
+    // Smooth 3D tilt effect on the cinematic card for desktop users
+    if (window.innerWidth > 1024 && card && rightSide) {
+        rightSide.addEventListener('mousemove', (e) => {
+            const rect = rightSide.getBoundingClientRect();
+            // Calculate mouse position relative to the container
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // Center points
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            // Calculate rotation (max 12 degrees)
+            const rotateX = ((y - centerY) / centerY) * -12;
+            const rotateY = ((x - centerX) / centerX) * 12;
+
+            card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            card.style.transition = 'transform 0.1s ease-out';
+        });
+
+        // Reset transform when mouse leaves
+        rightSide.addEventListener('mouseleave', () => {
+            card.style.transform = `perspective(1200px) rotateX(0) rotateY(0)`;
+            card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+        });
+    }
+
+    // Parallax effect for the floating glassmorphism elements
+    document.addEventListener('mousemove', (e) => {
+        // Calculate a gentle movement based on mouse position from center of screen
+        const moveX = (window.innerWidth / 2 - e.clientX) / 40;
+        const moveY = (window.innerHeight / 2 - e.clientY) / 40;
+
+        if (float1) {
+            float1.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        }
+        if (float2) {
+            // Move in opposite direction for depth
+            float2.style.transform = `translate(${-moveX}px, ${-moveY}px)`;
+        }
+    });
+
+>>>>>>> 20234f785d859b41e24ef564f95a8c3447cce636
     // =========================================
     // SERVICES SECTION INTERACTIVITY
     // =========================================
@@ -209,6 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+<<<<<<< HEAD
 const intro = document.getElementById("intro-loader");
 
 const video = document.getElementById("intro-video");
@@ -221,3 +270,5 @@ video.onended = () => {
         intro.style.display = "none";
     }, 1000);
 };
+=======
+>>>>>>> 20234f785d859b41e24ef564f95a8c3447cce636
