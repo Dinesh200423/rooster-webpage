@@ -1,184 +1,104 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const card = document.querySelector('.cinematic-card');
-    const rightSide = document.querySelector('.hero-right');
-    const float1 = document.querySelector('.float-1');
-    const float2 = document.querySelector('.float-2');
-
     // =========================================
-<<<<<<< HEAD
-    // INTRO & MOMENTUM UI LOGIC
+    // INTRO LOADER
     // =========================================
     const introLoader = document.getElementById('intro-loader');
     const introVideo = document.getElementById('intro-video');
-    const heroRing = document.getElementById('hero-comp');
-    const heroLeft = document.querySelector('.hero-left');
+    const heroComp = document.getElementById('hero-comp');
 
     function startMomentumUI() {
         if (introLoader) introLoader.classList.add('hidden');
-        
-        // Trigger momentum animations
+
         setTimeout(() => {
-            if (heroRing) {
-                heroRing.classList.remove('hidden-momentum');
-                heroRing.classList.add('animate-momentum');
-                setTimeout(() => { isMomentumComplete = true; }, 2000);
-            }
-            if (heroLeft) {
-                // If we want hero-left to animate only after video, we can add a class here
-                // Currently it animates on load in CSS, but this gives a trigger point if needed.
-                heroLeft.style.animation = 'fadeInUp 1s forwards cubic-bezier(0.16, 1, 0.3, 1)';
+            if (heroComp) {
+                heroComp.classList.remove('hidden-momentum');
+                heroComp.classList.add('animate-momentum');
+                setTimeout(() => { isMomentumComplete = true; }, 1200);
             }
         }, 100);
     }
 
     if (introVideo) {
-        // Handle video playback
         introVideo.play().catch(() => {
-            // Autoplay blocked or video missing, fallback
-            setTimeout(startMomentumUI, 1000);
+            setTimeout(startMomentumUI, 500);
         });
-
-        // Trigger when video ends
         introVideo.addEventListener('ended', startMomentumUI);
-        
-        // Failsafe fallback (e.g. if video is extremely long or hangs)
         setTimeout(() => {
             if (introLoader && !introLoader.classList.contains('hidden')) {
                 startMomentumUI();
             }
-        }, 6000); // Wait max 6 seconds
+        }, 6000);
     } else {
-        setTimeout(startMomentumUI, 500);
+        setTimeout(startMomentumUI, 300);
     }
 
     // =========================================
-=======
->>>>>>> 20234f785d859b41e24ef564f95a8c3447cce636
-    // NAVIGATION LOGIC
+    // NAVIGATION
     // =========================================
     const navbar = document.getElementById('navbar');
 
-    // Navbar scroll effect
     window.addEventListener('scroll', () => {
         if (navbar) {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
         }
     });
 
-    // Scrollspy for active nav links
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('.nav-link');
+    const navToggle = document.getElementById('navToggle');
+    const navLinksWrap = document.querySelector('.nav-links');
+    if (navToggle && navLinksWrap) {
+        navToggle.addEventListener('click', () => {
+            navLinksWrap.classList.toggle('open');
+        });
+        navLinksWrap.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => navLinksWrap.classList.remove('open'));
+        });
+    }
 
-    const scrollSpyOptions = {
-        threshold: 0.3,
-        rootMargin: "-20% 0px -50% 0px"
-    };
+    // Scrollspy for active nav links
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
 
     const scrollSpyObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const id = entry.target.getAttribute('id');
                 navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (id && link.getAttribute('href') === `#${id}`) {
-                        link.classList.add('active');
-                    }
+                    link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
                 });
             }
         });
-    }, scrollSpyOptions);
+    }, { threshold: 0.3, rootMargin: "-20% 0px -50% 0px" });
 
-    sections.forEach(section => {
-        if (section.getAttribute('id')) {
-            scrollSpyObserver.observe(section);
-        }
-    });
+    sections.forEach(section => scrollSpyObserver.observe(section));
 
-<<<<<<< HEAD
+    // =========================================
+    // HERO 3D TILT
+    // =========================================
     let isMomentumComplete = false;
-    
-    // Smooth 3D tilt effect on the cinematic composition
-    if (window.innerWidth > 1024 && heroRing) {
+
+    if (window.innerWidth > 1024 && heroComp) {
         document.addEventListener('mousemove', (e) => {
-            if (!isMomentumComplete) return; // Wait for entrance animation to finish
-            
-            // Calculate mouse position relative to center of screen
+            if (!isMomentumComplete) return;
+
             const mouseX = (window.innerWidth / 2 - e.clientX);
             const mouseY = (window.innerHeight / 2 - e.clientY);
-            
-            // Calculate rotation (max ~7.5 degrees)
-            const rotateX = (mouseY / window.innerHeight) * 15; 
-            const rotateY = -(mouseX / window.innerWidth) * 15; 
-            
-            heroRing.style.transform = `scale(1) translateZ(0) translateY(0) perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-            heroRing.style.transition = 'transform 0.1s ease-out';
+
+            const rotateX = (mouseY / window.innerHeight) * 15;
+            const rotateY = -(mouseX / window.innerWidth) * 15;
+
+            heroComp.style.transform = `scale(1) translateZ(0) translateY(0) perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            heroComp.style.transition = 'transform 0.1s ease-out';
         });
     }
 
-=======
-    // Smooth 3D tilt effect on the cinematic card for desktop users
-    if (window.innerWidth > 1024 && card && rightSide) {
-        rightSide.addEventListener('mousemove', (e) => {
-            const rect = rightSide.getBoundingClientRect();
-            // Calculate mouse position relative to the container
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            // Center points
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            // Calculate rotation (max 12 degrees)
-            const rotateX = ((y - centerY) / centerY) * -12;
-            const rotateY = ((x - centerX) / centerX) * 12;
-
-            card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-            card.style.transition = 'transform 0.1s ease-out';
-        });
-
-        // Reset transform when mouse leaves
-        rightSide.addEventListener('mouseleave', () => {
-            card.style.transform = `perspective(1200px) rotateX(0) rotateY(0)`;
-            card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-        });
-    }
-
-    // Parallax effect for the floating glassmorphism elements
-    document.addEventListener('mousemove', (e) => {
-        // Calculate a gentle movement based on mouse position from center of screen
-        const moveX = (window.innerWidth / 2 - e.clientX) / 40;
-        const moveY = (window.innerHeight / 2 - e.clientY) / 40;
-
-        if (float1) {
-            float1.style.transform = `translate(${moveX}px, ${moveY}px)`;
-        }
-        if (float2) {
-            // Move in opposite direction for depth
-            float2.style.transform = `translate(${-moveX}px, ${-moveY}px)`;
-        }
-    });
-
->>>>>>> 20234f785d859b41e24ef564f95a8c3447cce636
     // =========================================
-    // SERVICES SECTION INTERACTIVITY
+    // SCROLL REVEAL ANIMATIONS
     // =========================================
-
-    // 1. Scroll Reveal Animations
     const revealElements = document.querySelectorAll('.reveal-element');
-
-    const revealOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
-    };
 
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                // Get delay if it exists
                 const delay = entry.target.getAttribute('data-delay') || 0;
                 setTimeout(() => {
                     entry.target.classList.add('active');
@@ -186,89 +106,78 @@ document.addEventListener('DOMContentLoaded', () => {
                 observer.unobserve(entry.target);
             }
         });
-    }, revealOptions);
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
 
     revealElements.forEach(el => revealObserver.observe(el));
 
-    // 2. Bento Card Mouse-Follow Glow Effect
-    const bentoCards = document.querySelectorAll('.bento-card');
-
-    bentoCards.forEach(card => {
-        const glow = card.querySelector('.card-glow-effect');
-        if (glow) {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                glow.style.left = `${x}px`;
-                glow.style.top = `${y}px`;
-            });
-        }
-    });
-
-    // 3. Generate Floating Particles
+    // =========================================
+    // FLOATING PARTICLES
+    // =========================================
     function generateParticles(containerId, count) {
         const container = document.getElementById(containerId);
-        if (container) {
-            for (let i = 0; i < count; i++) {
-                const particle = document.createElement('div');
-                particle.classList.add('particle');
+        if (!container) return;
+        for (let i = 0; i < count; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
 
-                // Random properties
-                const size = Math.random() * 8 + 2; // 2px to 10px
-                const left = Math.random() * 100; // 0% to 100%
-                const duration = Math.random() * 10 + 10; // 10s to 20s
-                const delay = Math.random() * 10; // 0s to 10s
+            const size = Math.random() * 8 + 2;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 10 + 10;
+            const delay = Math.random() * 10;
 
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                particle.style.left = `${left}%`;
-                particle.style.animationDuration = `${duration}s`;
-                particle.style.animationDelay = `${delay}s`;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${left}%`;
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.animationDelay = `${delay}s`;
 
-                container.appendChild(particle);
-            }
+            container.appendChild(particle);
         }
     }
 
-    generateParticles('particles', 15);
-    generateParticles('team-particles', 15);
-    generateParticles('story-particles', 20);
-    generateParticles('contact-particles', 15);
+    generateParticles('particles', 20);
 
     // =========================================
-    // TEAM SECTION INTERACTIVITY
+    // CONTACT FORM — PILL SELECTORS
     // =========================================
-    const teamCards = document.querySelectorAll('.team-card');
-
-    teamCards.forEach(card => {
-        const glow = card.querySelector('.team-glow');
-        if (glow) {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                // Adjust for -50% translation used in CSS
-                glow.style.left = `${x}px`;
-                glow.style.top = `${y}px`;
-            });
-        }
+    document.querySelectorAll('.pill-group').forEach(group => {
+        group.addEventListener('click', (e) => {
+            const btn = e.target.closest('.pill-option');
+            if (!btn) return;
+            group.querySelectorAll('.pill-option').forEach(p => p.classList.remove('selected'));
+            btn.classList.add('selected');
+        });
     });
+
+    // =========================================
+    // CONTACT FORM — SUBMIT
+    // =========================================
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const industry = contactForm.querySelector('[data-field="industry"] .pill-option.selected');
+            const need = contactForm.querySelector('[data-field="need"] .pill-option.selected');
+            const budget = contactForm.querySelector('[data-field="budget"] .pill-option.selected');
+
+            const submission = {
+                name: contactForm.name.value,
+                phone: contactForm.phone.value,
+                company: contactForm.company.value,
+                industry: industry ? industry.textContent : null,
+                need: need ? need.textContent : null,
+                budget: budget ? budget.textContent : null,
+                message: contactForm.message.value
+            };
+
+            // Placeholder: wire this up to your backend / form endpoint.
+            console.log('Rooster Wakeup — new project inquiry', submission);
+
+            contactForm.style.display = 'none';
+            if (formSuccess) formSuccess.classList.add('active');
+        });
+    }
 });
-<<<<<<< HEAD
-const intro = document.getElementById("intro-loader");
-
-const video = document.getElementById("intro-video");
-
-video.onended = () => {
-
-    intro.style.opacity = "0";
-
-    setTimeout(() => {
-        intro.style.display = "none";
-    }, 1000);
-};
-=======
->>>>>>> 20234f785d859b41e24ef564f95a8c3447cce636
